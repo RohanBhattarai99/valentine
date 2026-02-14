@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Be My Valentine ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ff4e8a, #ff99c8);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+        color: white;
+    }
+
+    .container {
+        padding: 20px;
+        z-index: 2;
+    }
+
+    h1 {
+        font-size: 26px;
+        font-weight: bold;
+        margin-bottom: 30px;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        font-weight: bold;
+        border: none;
+        border-radius: 30px;
+        margin: 10px;
+        cursor: pointer;
+    }
+
+    #yesBtn {
+        background: white;
+        color: #ff4e8a;
+    }
+
+    #noBtn {
+        background: black;
+        color: white;
+        position: absolute;
+    }
+
+    #result {
+        display: none;
+        font-size: 26px;
+        font-weight: bold;
+    }
+
+    .gif {
+        margin-top: 20px;
+        width: 200px;
+        border-radius: 15px;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        animation: float 6s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh); opacity: 1; }
+        100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    /* Graffiti */
+    .graffiti {
+        position: absolute;
+        font-size: 35px;
+        font-weight: bold;
+        color: rgba(255,255,255,0.2);
+        pointer-events: none;
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+    <h1>HEY MR, WILL YOU BE MY VALENTINE? 💘</h1>
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 😅</button>
+</div>
+
+<div class="container" id="result">
+    <div>I KNEW YOU LOVE ME 💃🏼🔥</div>
+    <img class="gif" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+</div>
+
+<audio id="music">
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const result = document.getElementById("result");
+const main = document.getElementById("main");
+const music = document.getElementById("music");
+
+/* Move NO button (cannot be clicked) */
+function moveNo() {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", function(e){
+    e.preventDefault();
+    moveNo();
+});
+
+/* YES click */
+yesBtn.addEventListener("click", function() {
+    main.style.display = "none";
+    result.style.display = "block";
+    music.play().catch(() => {});
+
+    // Graffiti everywhere
+    for (let i = 0; i < 30; i++) {
+        const graffiti = document.createElement("div");
+        graffiti.classList.add("graffiti");
+        graffiti.innerText = "LOVE 💕";
+        graffiti.style.top = Math.random() * 100 + "vh";
+        graffiti.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(graffiti);
+    }
+});
+
+/* Floating hearts background */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 300);
+
+</script>
+
+</body>
+</html>
